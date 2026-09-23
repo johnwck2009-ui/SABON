@@ -13,7 +13,7 @@ logging.basicConfig(
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
     level=logging.INFO,
 )
-logger = logging.getLogger("sabong24")
+logger = logging.getLogger("sabon")
 
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 
@@ -62,30 +62,30 @@ SCORE_PATTERN = re.compile(r"(?<!\d)(\d{1,2})\s*[-:]\s*(\d{1,2})(?!\d)")
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
-        "⚽ Welcome to SABONG24!\n\n"
-        "Send me a football screenshot and I’ll turn the visible match, "
-        "score, fixture or table information into clean, copyable text.\n\n"
-        "Commands:\n"
-        "/start — Start the bot\n"
-        "/help — How to use SABONG24"
+        "⚽ សូមស្វាគមន៍មកកាន់ SABON!\n\n"
+        "ផ្ញើរូបថតអេក្រង់បាល់ទាត់មកខ្ញុំ ហើយខ្ញុំនឹងបម្លែងព័ត៌មានដែលអាចមើលឃើញ "
+        "ដូចជា ការប្រកួត លទ្ធផល ពិន្ទុ ឬតារាង ទៅជាអត្ថបទដែលអាចចម្លងបាន។\n\n"
+        "ពាក្យបញ្ជា៖\n"
+        "/start — ចាប់ផ្តើមបូត\n"
+        "/help — របៀបប្រើ SABON"
     )
 
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
-        "⚽ Football Screenshot Utility\n\n"
-        "1. Send a clear screenshot of a football match, fixture, score or table.\n"
-        "2. I’ll read the text from the image.\n"
-        "3. I’ll return clean, copyable text and highlight score patterns when detected.\n\n"
-        "Tip: crop the screenshot around the football information and use a clear image "
-        "for better results."
+        "⚽ ឧបករណ៍បម្លែងរូបថតអេក្រង់បាល់ទាត់ជាអត្ថបទ\n\n"
+        "1. ផ្ញើរូបថតអេក្រង់ច្បាស់ៗនៃការប្រកួត កាលវិភាគ លទ្ធផល ឬតារាងបាល់ទាត់។\n"
+        "2. ខ្ញុំនឹងអានអត្ថបទពីក្នុងរូបភាព។\n"
+        "3. ខ្ញុំនឹងបញ្ជូនអត្ថបទដែលស្អាត និងអាចចម្លងបាន ហើយបង្ហាញលំនាំពិន្ទុ "
+        "នៅពេលរកឃើញ។\n\n"
+        "គន្លឹះ៖ កាត់រូបភាពឱ្យផ្តោតលើព័ត៌មានបាល់ទាត់ និងប្រើរូបភាពច្បាស់ "
+        "ដើម្បីទទួលបានលទ្ធផលល្អជាងមុន។"
     )
 
 
 def preprocess_image(image: Image.Image) -> Image.Image:
     image = ImageOps.exif_transpose(image).convert("L")
 
-    # Upscale smaller screenshots to improve OCR accuracy.
     if image.width < 1800:
         scale = 1800 / image.width
         image = image.resize(
@@ -107,7 +107,7 @@ def format_football_result(text: str) -> str:
     cleaned = "\n".join(cleaned_lines)
 
     scores = SCORE_PATTERN.findall(cleaned)
-    result = "⚽ Football information detected:\n\n" + cleaned
+    result = "⚽ រកឃើញព័ត៌មានបាល់ទាត់៖\n\n" + cleaned
 
     if scores:
         unique_scores = []
@@ -115,7 +115,7 @@ def format_football_result(text: str) -> str:
             score = f"{home}-{away}"
             if score not in unique_scores:
                 unique_scores.append(score)
-        result += "\n\n📊 Score pattern(s): " + ", ".join(unique_scores)
+        result += "📊 លំនាំពិន្ទុ៖ " + ", ".join(unique_scores)
 
     return result
 
@@ -140,7 +140,7 @@ async def image_to_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     file_size = (photo.file_size if photo else document.file_size) or 0
     if file_size > MAX_IMAGE_BYTES:
         await message.reply_text(
-            "❌ That image is too large. Please send an image under 10 MB."
+            "❌ រូបភាពធំពេក។ សូមផ្ញើរូបភាពដែលមានទំហំក្រោម 10 MB។"
         )
         return
 
@@ -164,8 +164,8 @@ async def image_to_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
 
         if not text:
             await message.reply_text(
-                "❌ I couldn't read the screenshot. Try a clearer football screenshot "
-                "with larger text."
+                "❌ ខ្ញុំមិនអាចអានរូបថតអេក្រង់នេះបានទេ។ "
+                "សូមសាកល្បងផ្ញើរូបថតអេក្រង់បាល់ទាត់ដែលច្បាស់ជាងនេះ និងមានអក្សរធំជាងមុន។"
             )
             return
 
@@ -173,15 +173,14 @@ async def image_to_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
             output = format_football_result(text)
         else:
             output = (
-                "⚽ I couldn't confidently identify football information in this image.\n\n"
-                "Here is the text I could read:\n\n"
+                "⚽ ខ្ញុំមិនអាចបញ្ជាក់បានច្បាស់ថារូបភាពនេះមានព័ត៌មានបាល់ទាត់ទេ។\n\n"
+                "នេះជាអត្ថបទដែលខ្ញុំអាចអានបាន៖\n\n"
                 + text
                 + "\n\n"
-                "For best results, send a screenshot of a football score, fixture, "
-                "match page or league table."
+                "ដើម្បីទទួលបានលទ្ធផលល្អ សូមផ្ញើរូបថតអេក្រង់នៃលទ្ធផល "
+                "កាលវិភាគ ការប្រកួត ឬតារាងលីគបាល់ទាត់។"
             )
 
-        # Telegram messages have a practical length limit, so split long OCR output.
         chunks = [output[i : i + 3900] for i in range(0, len(output), 3900)]
         for chunk in chunks:
             await message.reply_text(chunk)
@@ -189,16 +188,16 @@ async def image_to_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     except Exception:
         logger.exception("Football screenshot processing failed")
         await message.reply_text(
-            "⚠️ I couldn't process that football screenshot right now. "
-            "Please try another clear image."
+            "⚠️ ខ្ញុំមិនអាចដំណើរការរូបថតអេក្រង់បាល់ទាត់នេះបានទេនៅពេលនេះ។ "
+            "សូមសាកល្បងជាមួយរូបភាពច្បាស់ផ្សេងទៀត។"
         )
 
 
 async def unknown_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if update.message:
         await update.message.reply_text(
-            "⚽ Send me a football screenshot — match result, fixture, score or table — "
-            "and I’ll turn the visible information into copyable text."
+            "⚽ សូមផ្ញើរូបថតអេក្រង់បាល់ទាត់ — លទ្ធផល កាលវិភាគ ពិន្ទុ ឬតារាង — "
+            "ហើយខ្ញុំនឹងបម្លែងព័ត៌មានដែលអាចមើលឃើញទៅជាអត្ថបទដែលអាចចម្លងបាន។"
         )
 
 
@@ -218,7 +217,7 @@ def main() -> None:
         MessageHandler(filters.TEXT & ~filters.COMMAND, unknown_message)
     )
 
-    logger.info("SABONG24 football screenshot utility is starting...")
+    logger.info("SABON football screenshot utility is starting...")
     application.run_polling(allowed_updates=Update.ALL_TYPES)
 
 
