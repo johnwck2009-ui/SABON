@@ -1,54 +1,41 @@
-# SABONG24
+# SABON Football History Quiz
 
-SABONG24 is a simple Telegram utility bot that extracts text from images.
+SABON is a self-contained Telegram quiz bot about football history. It asks multiple-choice questions about historic players, clubs, tournaments and memorable moments.
 
-## Features
+## Commands
 
-- Send an image/photo to the bot
-- OCR extracts the text
-- Returns copyable text in Telegram
-- Handles long OCR results
-- Rejects images larger than 10 MB
+- `/start` — Start the bot
+- `/quiz` — Get a multiple-choice football history question
+- `/score` — View your score for the current bot session
+- `/help` — Show the command guide
+
+## Requirements
+
+- Python 3.10 or newer
+- A Telegram bot token from [@BotFather](https://t.me/BotFather)
+
+The quiz questions are stored directly in `bot.py`. The bot does not call an external football API, use OCR, or require a database.
 
 ## Run locally
 
-### 1. Install Tesseract
-
-On Ubuntu/Debian:
-
-```bash
-sudo apt-get update
-sudo apt-get install -y tesseract-ocr
-```
-
-### 2. Install Python dependencies
-
 ```bash
 pip install -r requirements.txt
-```
-
-### 3. Set the bot token
-
-Create the bot with BotFather and set:
-
-```bash
 export TELEGRAM_BOT_TOKEN="YOUR_BOT_TOKEN"
+python bot.py
 ```
 
-### 4. Start SABONG24
+On Windows PowerShell:
 
-```python bot.py
+```powershell
+$env:TELEGRAM_BOT_TOKEN="YOUR_BOT_TOKEN"
+python bot.py
 ```
 
-## Docker
+## Deployment
 
-Build and run:
+Set `TELEGRAM_BOT_TOKEN` in your hosting provider's environment variables and use:
 
-```bash
-docker build -t sabong24 .
-docker run --rm -e TELEGRAM_BOT_TOKEN="YOUR_BOT_TOKEN" sabong24
-```
+- Build command: `pip install -r requirements.txt`
+- Start command: `python bot.py`
 
-## Privacy
-
-SABONG24 processes images only to perform OCR and does not intentionally store uploaded images. For production deployment, review the hosting provider's logging/storage behavior and add a privacy policy before advertising the bot.
+Scores are kept in memory for the running process and reset when the bot restarts. No user database is required.
