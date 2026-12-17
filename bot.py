@@ -16,44 +16,56 @@ logging.basicConfig(
 )
 logger = logging.getLogger("sabon")
 
+# សំណួរចំណេះដឹងអំពីប្រវត្តិសាស្ត្របាល់ទាត់។ ឈ្មោះកីឡាករ និងក្លឹបរក្សាជាឈ្មោះដើម។
 QUESTIONS = [
-    {"q": "Which country won the first FIFA World Cup in 1930?", "options": ["Brazil", "Uruguay", "Italy", "Argentina"], "answer": "Uruguay", "note": "Uruguay hosted the first tournament and defeated Argentina in the final."},
-    {"q": "Which country has won the most men's FIFA World Cups?", "options": ["Germany", "Italy", "Argentina", "Brazil"], "answer": "Brazil", "note": "Brazil has won the men's World Cup five times."},
-    {"q": "Who scored the famous 'Hand of God' goal at the 1986 World Cup?", "options": ["Pelé", "Diego Maradona", "Jorge Valdano", "Gary Lineker"], "answer": "Diego Maradona", "note": "Maradona scored the goal for Argentina against England in the 1986 quarter-final."},
-    {"q": "Which club won the first edition of the European Cup in 1956?", "options": ["AC Milan", "Barcelona", "Real Madrid", "Benfica"], "answer": "Real Madrid", "note": "Real Madrid defeated Reims in the 1956 final."},
-    {"q": "Which country hosted the 2010 FIFA World Cup?", "options": ["Germany", "South Africa", "Brazil", "France"], "answer": "South Africa", "note": "It was the first men's FIFA World Cup held on the African continent."},
-    {"q": "Who captained Argentina when they won the 2022 FIFA World Cup?", "options": ["Ángel Di María", "Javier Mascherano", "Lionel Messi", "Nicolás Otamendi"], "answer": "Lionel Messi", "note": "Messi captained Argentina to the title in Qatar."},
-    {"q": "Which nation won UEFA EURO 1992?", "options": ["Germany", "Denmark", "Netherlands", "Sweden"], "answer": "Denmark", "note": "Denmark entered the tournament late and went on to win the title."},
-    {"q": "Which English club is known as the first winner of the Premier League era in 1992–93?", "options": ["Arsenal", "Blackburn Rovers", "Manchester United", "Liverpool"], "answer": "Manchester United", "note": "Manchester United won the inaugural Premier League season."},
-    {"q": "Which player won the men's Ballon d'Or in 2005?", "options": ["Ronaldinho", "Kaká", "Zinedine Zidane", "Thierry Henry"], "answer": "Ronaldinho", "note": "Ronaldinho received the award after a standout period with Barcelona."},
-    {"q": "Which country won the 1998 FIFA World Cup?", "options": ["Brazil", "France", "Croatia", "Italy"], "answer": "France", "note": "France won its first men's World Cup on home soil in 1998."},
-    {"q": "Which club did Johan Cruyff famously lead as a player during the early 1970s?", "options": ["Ajax", "Chelsea", "Bayern Munich", "Juventus"], "answer": "Ajax", "note": "Cruyff was central to Ajax's European Cup-winning team from 1971 to 1973."},
-    {"q": "What is the nickname of the Brazil men's national football team?", "options": ["La Albiceleste", "Les Bleus", "A Seleção", "Die Mannschaft"], "answer": "A Seleção", "note": "A Seleção is Portuguese for 'the selection'."},
-    {"q": "Which African country first reached the men's World Cup quarter-finals, in 1990?", "options": ["Ghana", "Cameroon", "Nigeria", "Senegal"], "answer": "Cameroon", "note": "Cameroon reached the quarter-finals at Italia '90."},
-    {"q": "Which club won the UEFA Champions League in 2005 after the famous Istanbul final?", "options": ["AC Milan", "Liverpool", "Chelsea", "Porto"], "answer": "Liverpool", "note": "Liverpool came back from three goals down to win the final on penalties."},
-    {"q": "Who scored the winning goal in the 2014 FIFA World Cup final?", "options": ["Thomas Müller", "Miroslav Klose", "Mario Götze", "André Schürrle"], "answer": "Mario Götze", "note": "Götze scored in extra time to give Germany the title."},
-    {"q": "Which country won the first UEFA European Championship in 1960?", "options": ["Spain", "Soviet Union", "Yugoslavia", "France"], "answer": "Soviet Union", "note": "The Soviet Union won the inaugural European Nations' Cup in 1960."},
-    {"q": "Which goalkeeper captained Italy to the 2006 FIFA World Cup title?", "options": ["Dino Zoff", "Gianluigi Buffon", "Francesco Toldo", "Angelo Peruzzi"], "answer": "Gianluigi Buffon", "note": "Buffon was Italy's first-choice goalkeeper during the 2006 tournament."},
-    {"q": "Which club is associated with the 'Invincibles' Premier League season of 2003–04?", "options": ["Chelsea", "Arsenal", "Manchester United", "Liverpool"], "answer": "Arsenal", "note": "Arsenal completed the 2003–04 league season unbeaten."},
-    {"q": "Who won the Golden Boot at the 2018 FIFA World Cup?", "options": ["Antoine Griezmann", "Kylian Mbappé", "Harry Kane", "Romelu Lukaku"], "answer": "Harry Kane", "note": "Kane scored six goals in the 2018 tournament."},
-    {"q": "Which country hosted and won the 1966 FIFA World Cup?", "options": ["England", "Brazil", "West Germany", "Mexico"], "answer": "England", "note": "England defeated West Germany in the final at Wembley."},
+    {"q": "តើប្រទេសណាជាម្ចាស់ជើងឯក FIFA World Cup លើកដំបូងក្នុងឆ្នាំ 1930?", "options": ["ប្រេស៊ីល", "អ៊ុយរូហ្គាយ", "អ៊ីតាលី", "អាហ្សង់ទីន"], "answer": "អ៊ុយរូហ្គាយ", "note": "អ៊ុយរូហ្គាយធ្វើជាម្ចាស់ផ្ទះការប្រកួតលើកដំបូង ហើយបានយកឈ្នះអាហ្សង់ទីនក្នុងវគ្គផ្តាច់ព្រ័ត្រ។"},
+    {"q": "តើប្រទេសណាឈ្នះពាន FIFA World Cup ផ្នែកបុរសច្រើនជាងគេ?", "options": ["អាល្លឺម៉ង់", "អ៊ីតាលី", "អាហ្សង់ទីន", "ប្រេស៊ីល"], "answer": "ប្រេស៊ីល", "note": "ប្រេស៊ីលធ្លាប់ឈ្នះពាន World Cup ផ្នែកបុរសចំនួន 5 លើក។"},
+    {"q": "តើកីឡាករណាជាអ្នកស៊ុតបាល់ចូលទីដ៏ល្បីដែលគេហៅថា «ដៃព្រះ» នៅ World Cup ឆ្នាំ 1986?", "options": ["Pelé", "Diego Maradona", "Jorge Valdano", "Gary Lineker"], "answer": "Diego Maradona", "note": "Maradona បានស៊ុតគ្រាប់បាល់នេះឱ្យអាហ្សង់ទីន ក្នុងការប្រកួតវគ្គ 8 ក្រុមចុងក្រោយទល់នឹងអង់គ្លេសនៅឆ្នាំ 1986។"},
+    {"q": "តើក្លឹបណាឈ្នះពាន European Cup ជាលើកដំបូងក្នុងឆ្នាំ 1956?", "options": ["AC Milan", "Barcelona", "Real Madrid", "Benfica"], "answer": "Real Madrid", "note": "Real Madrid បានយកឈ្នះ Reims ក្នុងវគ្គផ្តាច់ព្រ័ត្រឆ្នាំ 1956។"},
+    {"q": "តើប្រទេសណាធ្វើជាម្ចាស់ផ្ទះ FIFA World Cup ឆ្នាំ 2010?", "options": ["អាល្លឺម៉ង់", "អាហ្វ្រិកខាងត្បូង", "ប្រេស៊ីល", "បារាំង"], "answer": "អាហ្វ្រិកខាងត្បូង", "note": "នេះជាការប្រកួត FIFA World Cup ផ្នែកបុរសលើកដំបូងដែលធ្វើឡើងនៅទ្វីបអាហ្វ្រិក។"},
+    {"q": "តើនរណាជាប្រធានក្រុមអាហ្សង់ទីន ពេលឈ្នះ FIFA World Cup ឆ្នាំ 2022?", "options": ["Ángel Di María", "Javier Mascherano", "Lionel Messi", "Nicolás Otamendi"], "answer": "Lionel Messi", "note": "Messi បានដឹកនាំអាហ្សង់ទីនក្នុងនាមជាប្រធានក្រុម ឱ្យឈ្នះពាននៅប្រទេសកាតា។"},
+    {"q": "តើប្រទេសណាឈ្នះពាន UEFA EURO ឆ្នាំ 1992?", "options": ["អាល្លឺម៉ង់", "ដាណឺម៉ាក", "ហូឡង់", "ស៊ុយអែត"], "answer": "ដាណឺម៉ាក", "note": "ដាណឺម៉ាកបានចូលរួមការប្រកួតនៅពេលក្រោយ ប៉ុន្តែទីបំផុតបានឈ្នះជើងឯក។"},
+    {"q": "តើក្លឹបអង់គ្លេសណាជាម្ចាស់ជើងឯក Premier League រដូវកាលដំបូង 1992–93?", "options": ["Arsenal", "Blackburn Rovers", "Manchester United", "Liverpool"], "answer": "Manchester United", "note": "Manchester United បានឈ្នះរដូវកាលដំបូងនៃ Premier League។"},
+    {"q": "តើកីឡាករណាឈ្នះពាន Ballon d'Or ផ្នែកបុរសក្នុងឆ្នាំ 2005?", "options": ["Ronaldinho", "Kaká", "Zinedine Zidane", "Thierry Henry"], "answer": "Ronaldinho", "note": "Ronaldinho ទទួលបានពាននេះ បន្ទាប់ពីបង្ហាញសមត្ថភាពលេចធ្លោជាមួយ Barcelona។"},
+    {"q": "តើប្រទេសណាឈ្នះ FIFA World Cup ឆ្នាំ 1998?", "options": ["ប្រេស៊ីល", "បារាំង", "ក្រូអាត", "អ៊ីតាលី"], "answer": "បារាំង", "note": "បារាំងបានឈ្នះពាន World Cup ផ្នែកបុរសជាលើកដំបូង នៅលើទឹកដីខ្លួនក្នុងឆ្នាំ 1998។"},
+    {"q": "តើក្លឹបណាដែល Johan Cruyff លេងឱ្យ និងដឹកនាំក្នុងនាមជាកីឡាករនៅដើមទសវត្សរ៍ 1970?", "options": ["Ajax", "Chelsea", "Bayern Munich", "Juventus"], "answer": "Ajax", "note": "Cruyff ជាកីឡាករសំខាន់ម្នាក់ក្នុងក្រុម Ajax ដែលឈ្នះ European Cup បីរដូវកាលជាប់គ្នា ចាប់ពីឆ្នាំ 1971 ដល់ 1973។"},
+    {"q": "តើក្រុមបាល់ទាត់ជម្រើសជាតិប្រេស៊ីលមានរហស្សនាមអ្វី?", "options": ["La Albiceleste", "Les Bleus", "A Seleção", "Die Mannschaft"], "answer": "A Seleção", "note": "A Seleção ជាភាសាព័រទុយហ្គាល់ មានន័យថា «ក្រុមដែលត្រូវបានជ្រើសរើស»។"},
+    {"q": "តើប្រទេសអាហ្វ្រិកណាជាប្រទេសដំបូងដែលឡើងដល់វគ្គ 8 ក្រុមចុងក្រោយនៃ World Cup ផ្នែកបុរសក្នុងឆ្នាំ 1990?", "options": ["ហ្គាណា", "កាមេរូន", "នីហ្សេរីយ៉ា", "សេណេហ្គាល់"], "answer": "កាមេរូន", "note": "កាមេរូនបានឡើងដល់វគ្គ 8 ក្រុមចុងក្រោយក្នុងការប្រកួត Italia '90។"},
+    {"q": "តើក្លឹបណាឈ្នះ UEFA Champions League ឆ្នាំ 2005 បន្ទាប់ពីវគ្គផ្តាច់ព្រ័ត្រដ៏ល្បីនៅទីក្រុង Istanbul?", "options": ["AC Milan", "Liverpool", "Chelsea", "Porto"], "answer": "Liverpool", "note": "Liverpool បានតាមស្មើពីការចាញ់ 3 គ្រាប់ មុនឈ្នះដោយការទាត់បាល់ប៉េណាល់ទី។"},
+    {"q": "តើនរណាស៊ុតគ្រាប់បាល់ជ័យជម្នះក្នុងវគ្គផ្តាច់ព្រ័ត្រ FIFA World Cup ឆ្នាំ 2014?", "options": ["Thomas Müller", "Miroslav Klose", "Mario Götze", "André Schürrle"], "answer": "Mario Götze", "note": "Götze បានស៊ុតបាល់បញ្ចូលទីក្នុងម៉ោងបន្ថែម ដើម្បីជួយអាល្លឺម៉ង់ឈ្នះពាន។"},
+    {"q": "តើប្រទេសណាឈ្នះពាន UEFA European Championship លើកដំបូងក្នុងឆ្នាំ 1960?", "options": ["អេស្ប៉ាញ", "សហភាពសូវៀត", "យូហ្គោស្លាវី", "បារាំង"], "answer": "សហភាពសូវៀត", "note": "សហភាពសូវៀតបានឈ្នះពាន European Nations' Cup លើកដំបូងក្នុងឆ្នាំ 1960។"},
+    {"q": "តើអ្នកចាំទីណាជាប្រធានក្រុមអ៊ីតាលី ពេលឈ្នះ FIFA World Cup ឆ្នាំ 2006?", "options": ["Dino Zoff", "Gianluigi Buffon", "Francesco Toldo", "Angelo Peruzzi"], "answer": "Gianluigi Buffon", "note": "Buffon ជាអ្នកចាំទីជម្រើសដំបូងរបស់អ៊ីតាលី ក្នុងអំឡុងការប្រកួតឆ្នាំ 2006។"},
+    {"q": "តើក្លឹបណាត្រូវបានគេស្គាល់ថាជាក្រុម «Invincibles» ក្នុង Premier League រដូវកាល 2003–04?", "options": ["Chelsea", "Arsenal", "Manchester United", "Liverpool"], "answer": "Arsenal", "note": "Arsenal បានបញ្ចប់រដូវកាលលីគ 2003–04 ដោយមិនចាញ់សោះ។"},
+    {"q": "តើនរណាឈ្នះពានស្បែកជើងមាសនៅ FIFA World Cup ឆ្នាំ 2018?", "options": ["Antoine Griezmann", "Kylian Mbappé", "Harry Kane", "Romelu Lukaku"], "answer": "Harry Kane", "note": "Kane បានស៊ុតបាល់បញ្ចូលទីចំនួន 6 គ្រាប់ក្នុងការប្រកួតឆ្នាំ 2018។"},
+    {"q": "តើប្រទេសណាធ្វើជាម្ចាស់ផ្ទះ និងឈ្នះ FIFA World Cup ឆ្នាំ 1966?", "options": ["អង់គ្លេស", "ប្រេស៊ីល", "អាល្លឺម៉ង់ខាងលិច", "ម៉ិកស៊ិក"], "answer": "អង់គ្លេស", "note": "អង់គ្លេសបានយកឈ្នះអាល្លឺម៉ង់ខាងលិចក្នុងវគ្គផ្តាច់ព្រ័ត្រនៅកីឡដ្ឋាន Wembley។"},
 ]
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
-        "⚽ Welcome to SABON Football History Quiz!\n\n"
-        "Test your knowledge of historic teams, players, tournaments and unforgettable moments.\n\n"
-        "Send /quiz to get a question. Use /score to check your points and /help for commands."
+        "⚽ សូមស្វាគមន៍មកកាន់ SABON Football History Quiz!
+
+"
+        "សាកល្បងចំណេះដឹងរបស់អ្នកអំពីប្រវត្តិក្រុមបាល់ទាត់ កីឡាករល្បីៗ ការប្រកួតធំៗ និងព្រឹត្តិការណ៍ដែលមិនអាចបំភ្លេចបាន។
+
+"
+        "ផ្ញើ /quiz ដើម្បីទទួលបានសំណួរ។ ប្រើ /score ដើម្បីពិនិត្យពិន្ទុ និង /help ដើម្បីមើលពាក្យបញ្ជា។"
     )
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
-        "⚽ SABON COMMANDS\n\n"
-        "/quiz — Get a football history question\n"
-        "/score — Check your score\n"
-        "/start — Start the bot\n"
-        "/help — Show this guide\n\n"
-        "Choose an answer using the buttons below each question."
+        "⚽ ពាក្យបញ្ជា SABON
+
+"
+        "/quiz — ទទួលបានសំណួរអំពីប្រវត្តិបាល់ទាត់
+"
+        "/score — ពិនិត្យពិន្ទុរបស់អ្នក
+"
+        "/start — ចាប់ផ្តើមប្រើបូត
+"
+        "/help — មើលការណែនាំនេះ
+
+"
+        "ជ្រើសរើសចម្លើយដោយចុចប៊ូតុងនៅខាងក្រោមសំណួរ។"
     )
 
 async def quiz(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -65,7 +77,9 @@ async def quiz(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         for i, option in enumerate(question["options"])
     ]
     await update.message.reply_text(
-        f"🏆 FOOTBALL HISTORY QUIZ\n\n{question['q']}",
+        f"🏆 សំណួរចំណេះដឹងប្រវត្តិបាល់ទាត់
+
+{question['q']}",
         reply_markup=InlineKeyboardMarkup(buttons),
     )
 
@@ -79,34 +93,45 @@ async def answer_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         question = QUESTIONS[question_index]
         selected = question["options"][option_index]
     except (ValueError, IndexError, KeyError):
-        await query.edit_message_text("This question is no longer available. Send /quiz for another one.")
+        await query.edit_message_text("សំណួរនេះមិនអាចប្រើបានទៀតទេ។ សូមផ្ញើ /quiz ដើម្បីទទួលបានសំណួរថ្មី។")
         return
 
     if context.user_data.get("current_question") != question_index:
-        await query.edit_message_text("This question has expired. Send /quiz to play the next one.")
+        await query.edit_message_text("សំណួរនេះផុតកំណត់ហើយ។ សូមផ្ញើ /quiz ដើម្បីលេងសំណួរបន្ទាប់។")
         return
 
     context.user_data.pop("current_question", None)
     if selected == question["answer"]:
         context.user_data["correct"] = context.user_data.get("correct", 0) + 1
         context.user_data["played"] = context.user_data.get("played", 0) + 1
-        result = "✅ Correct!"
+        result = "✅ ត្រឹមត្រូវ!"
     else:
         context.user_data["played"] = context.user_data.get("played", 0) + 1
-        result = f"❌ Not quite. The correct answer is {question['answer']}."
+        result = f"❌ មិនទាន់ត្រឹមត្រូវទេ។ ចម្លើយត្រឹមត្រូវគឺ {question['answer']}។"
 
     await query.edit_message_text(
-        f"{result}\n\n📚 {question['note']}\n\n"
-        f"🏅 Score: {context.user_data.get('correct', 0)} correct out of "
-        f"{context.user_data.get('played', 0)} answered.\n\nSend /quiz for another question."
+        f"{result}
+
+📚 {question['note']}
+
+"
+        f"🏅 ពិន្ទុ៖ ឆ្លើយត្រូវ {context.user_data.get('correct', 0)} ក្នុងចំណោម "
+        f"{context.user_data.get('played', 0)} សំណួរ។
+
+ផ្ញើ /quiz ដើម្បីទទួលបានសំណួរបន្ទាប់។"
     )
 
 async def score(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     correct = context.user_data.get("correct", 0)
     played = context.user_data.get("played", 0)
     await update.message.reply_text(
-        f"🏅 Your SABON score\n\nCorrect answers: {correct}\nQuestions answered: {played}\n\n"
-        "Keep learning football history. Send /quiz to continue!"
+        f"🏅 ពិន្ទុ SABON របស់អ្នក
+
+ចម្លើយត្រឹមត្រូវ៖ {correct}
+ចំនួនសំណួរដែលបានឆ្លើយ៖ {played}
+
+"
+        "បន្តស្វែងយល់អំពីប្រវត្តិបាល់ទាត់។ ផ្ញើ /quiz ដើម្បីលេងបន្ត!"
     )
 
 def main() -> None:
