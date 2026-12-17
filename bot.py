@@ -41,32 +41,25 @@ QUESTIONS = [
 ]
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    await update.message.reply_text(
-        "⚽ សូមស្វាគមន៍មកកាន់ SABON Football History Quiz!
+    message = """⚽ សូមស្វាគមន៍មកកាន់ SABON Football History Quiz!
 
-"
-        "សាកល្បងចំណេះដឹងរបស់អ្នកអំពីប្រវត្តិក្រុមបាល់ទាត់ កីឡាករល្បីៗ ការប្រកួតធំៗ និងព្រឹត្តិការណ៍ដែលមិនអាចបំភ្លេចបាន។
+សាកល្បងចំណេះដឹងរបស់អ្នកអំពីប្រវត្តិក្រុមបាល់ទាត់ កីឡាករល្បីៗ ការប្រកួតធំៗ និងព្រឹត្តិការណ៍ដែលមិនអាចបំភ្លេចបាន។
 
-"
-        "ផ្ញើ /quiz ដើម្បីទទួលបានសំណួរ។ ប្រើ /score ដើម្បីពិនិត្យពិន្ទុ និង /help ដើម្បីមើលពាក្យបញ្ជា។"
-    )
+ផ្ញើ /quiz ដើម្បីទទួលបានសំណួរ។ ប្រើ /score ដើម្បីពិនិត្យពិន្ទុ និង /help ដើម្បីមើលពាក្យបញ្ជា។"""
+    await update.message.reply_text(message)
+
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    await update.message.reply_text(
-        "⚽ ពាក្យបញ្ជា SABON
+    message = """⚽ ពាក្យបញ្ជា SABON
 
-"
-        "/quiz — ទទួលបានសំណួរអំពីប្រវត្តិបាល់ទាត់
-"
-        "/score — ពិនិត្យពិន្ទុរបស់អ្នក
-"
-        "/start — ចាប់ផ្តើមប្រើបូត
-"
-        "/help — មើលការណែនាំនេះ
+/quiz — ទទួលបានសំណួរអំពីប្រវត្តិបាល់ទាត់
+/score — ពិនិត្យពិន្ទុរបស់អ្នក
+/start — ចាប់ផ្តើមប្រើបូត
+/help — មើលការណែនាំនេះ
 
-"
-        "ជ្រើសរើសចម្លើយដោយចុចប៊ូតុងនៅខាងក្រោមសំណួរ។"
-    )
+ជ្រើសរើសចម្លើយដោយចុចប៊ូតុងនៅខាងក្រោមសំណួរ។"""
+    await update.message.reply_text(message)
+
 
 async def quiz(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     question_index = random.randrange(len(QUESTIONS))
@@ -77,11 +70,10 @@ async def quiz(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         for i, option in enumerate(question["options"])
     ]
     await update.message.reply_text(
-        f"🏆 សំណួរចំណេះដឹងប្រវត្តិបាល់ទាត់
-
-{question['q']}",
+        f"🏆 សំណួរចំណេះដឹងប្រវត្តិបាល់ទាត់\n\n{question['q']}",
         reply_markup=InlineKeyboardMarkup(buttons),
     )
+
 
 async def answer_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     query = update.callback_query
@@ -93,11 +85,15 @@ async def answer_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         question = QUESTIONS[question_index]
         selected = question["options"][option_index]
     except (ValueError, IndexError, KeyError):
-        await query.edit_message_text("សំណួរនេះមិនអាចប្រើបានទៀតទេ។ សូមផ្ញើ /quiz ដើម្បីទទួលបានសំណួរថ្មី។")
+        await query.edit_message_text(
+            "សំណួរនេះមិនអាចប្រើបានទៀតទេ។ សូមផ្ញើ /quiz ដើម្បីទទួលបានសំណួរថ្មី។"
+        )
         return
 
     if context.user_data.get("current_question") != question_index:
-        await query.edit_message_text("សំណួរនេះផុតកំណត់ហើយ។ សូមផ្ញើ /quiz ដើម្បីលេងសំណួរបន្ទាប់។")
+        await query.edit_message_text(
+            "សំណួរនេះផុតកំណត់ហើយ។ សូមផ្ញើ /quiz ដើម្បីលេងសំណួរបន្ទាប់។"
+        )
         return
 
     context.user_data.pop("current_question", None)
@@ -109,30 +105,27 @@ async def answer_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         context.user_data["played"] = context.user_data.get("played", 0) + 1
         result = f"❌ មិនទាន់ត្រឹមត្រូវទេ។ ចម្លើយត្រឹមត្រូវគឺ {question['answer']}។"
 
-    await query.edit_message_text(
-        f"{result}
-
-📚 {question['note']}
-
-"
-        f"🏅 ពិន្ទុ៖ ឆ្លើយត្រូវ {context.user_data.get('correct', 0)} ក្នុងចំណោម "
-        f"{context.user_data.get('played', 0)} សំណួរ។
-
-ផ្ញើ /quiz ដើម្បីទទួលបានសំណួរបន្ទាប់។"
+    correct = context.user_data.get("correct", 0)
+    played = context.user_data.get("played", 0)
+    message = (
+        f"{result}\n\n📚 {question['note']}\n\n"
+        f"🏅 ពិន្ទុ៖ ឆ្លើយត្រូវ {correct} ក្នុងចំណោម {played} សំណួរ។\n\n"
+        "ផ្ញើ /quiz ដើម្បីទទួលបានសំណួរបន្ទាប់។"
     )
+    await query.edit_message_text(message)
+
 
 async def score(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     correct = context.user_data.get("correct", 0)
     played = context.user_data.get("played", 0)
-    await update.message.reply_text(
-        f"🏅 ពិន្ទុ SABON របស់អ្នក
-
-ចម្លើយត្រឹមត្រូវ៖ {correct}
-ចំនួនសំណួរដែលបានឆ្លើយ៖ {played}
-
-"
+    message = (
+        f"🏅 ពិន្ទុ SABON របស់អ្នក\n\n"
+        f"ចម្លើយត្រឹមត្រូវ៖ {correct}\n"
+        f"ចំនួនសំណួរដែលបានឆ្លើយ៖ {played}\n\n"
         "បន្តស្វែងយល់អំពីប្រវត្តិបាល់ទាត់។ ផ្ញើ /quiz ដើម្បីលេងបន្ត!"
     )
+    await update.message.reply_text(message)
+
 
 def main() -> None:
     token = os.getenv("TELEGRAM_BOT_TOKEN")
